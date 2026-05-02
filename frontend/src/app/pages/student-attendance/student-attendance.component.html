@@ -1,0 +1,53 @@
+<div class="page-container">
+  <h1>Student Attendance</h1>
+  
+  <div class="filters">
+    <div class="filter-group">
+      <label>Select Batch:</label>
+      <select [(ngModel)]="selectedBatch">
+        <option value="BCA-1">BCA 1st Year</option>
+        <option value="BCA-2">BCA 2nd Year</option>
+        <option value="BCA-3">BCA 3rd Year</option>
+        <option value="MCA-1">MCA 1st Year</option>
+        <option value="MCA-2">MCA 2nd Year</option>
+      </select>
+    </div>
+    <div class="filter-group">
+      <label>Select Date:</label>
+      <input type="date" [(ngModel)]="selectedDate">
+    </div>
+    <button class="btn-primary">Mark Attendance</button>
+  </div>
+
+  <div class="attendance-table">
+    <table>
+      <thead>
+        <tr>
+          <th>Roll No</th>
+          <th>Student Name</th>
+          <th>Batch</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let student of studentList">
+          <td>{{student.rollNo}}</td>
+          <td>{{student.name}}</td>
+          <td>{{student.batch}}</td>
+          <td>
+            <div class="status-buttons">
+              <button [class.active]="student.status === 'Present'" (click)="student.status = 'Present'" class="status-btn present">P</button>
+              <button [class.active]="student.status === 'Absent'" (click)="student.status = 'Absent'" class="status-btn absent">A</button>
+              <button [class.active]="student.status === 'Leave'" (click)="student.status = 'Leave'" class="status-btn leave">L</button>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="action-buttons">
+    <button class="btn-success">Submit Attendance</button>
+    <button class="btn-secondary">Download Report</button>
+  </div>
+</div>

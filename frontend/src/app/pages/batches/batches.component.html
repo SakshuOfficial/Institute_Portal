@@ -1,0 +1,68 @@
+<div class="page-container">
+
+  <h1>Batches Management</h1>
+
+  <!-- 🔥 STATS -->
+  <div class="stats">
+    <div class="card">Total: {{total}}</div>
+    <div class="card">Active: {{active}}</div>
+    <div class="card">Inactive: {{inactive}}</div>
+  </div>
+
+  <!-- 🔥 ADD BUTTON -->
+  <button class="btn-primary" (click)="showAddForm = !showAddForm">
+    + Add Batch
+  </button>
+
+  <!-- 🔥 FORM -->
+  <div class="form" *ngIf="showAddForm">
+
+    <input [(ngModel)]="newBatch.batchName" placeholder="Batch Name">
+
+    <input type="date" [(ngModel)]="newBatch.startDate">
+
+    <input type="date" [(ngModel)]="newBatch.endDate">
+
+    <select [(ngModel)]="newBatch.teacherId">
+      <option value="">Select Teacher</option>
+      <option *ngFor="let t of teachers" [value]="t.id">
+        {{t.userName}}
+      </option>
+    </select>
+
+    <select [(ngModel)]="newBatch.status">
+      <option [value]="1">Active</option>
+      <option [value]="0">Inactive</option>
+    </select>
+
+    <button class="btn-success" (click)="addBatch()">Save</button>
+    <button class="btn-secondary" (click)="showAddForm=false">Cancel</button>
+
+  </div>
+
+  <!-- 🔥 TABLE -->
+  <div class="table">
+
+    <div class="row header">
+      <div>Batch Name</div>
+      <div>Start</div>
+      <div>End</div>
+      <div>Teacher</div>
+      <div>Status</div>
+    </div>
+
+    <div class="row" *ngFor="let b of batches">
+      <div>{{b.batchName}}</div>
+      <div>{{b.startDate}}</div>
+      <div>{{b.endDate}}</div>
+      <div>{{getTeacherName(b.teacherId)}}</div>
+      <div>
+        <span [class.active]="b.status==1" [class.inactive]="b.status==0">
+          {{b.status==1 ? 'Active' : 'Inactive'}}
+        </span>
+      </div>
+    </div>
+
+  </div>
+
+</div>

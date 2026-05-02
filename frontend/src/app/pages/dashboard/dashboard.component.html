@@ -1,0 +1,142 @@
+<div class="layout">
+  <app-sidebar></app-sidebar>
+
+  <div class="main-content">
+ <div *ngIf="isDashboardPage" class="dashboard">
+      <h1>Welcome {{user?.userName}} 👋</h1>
+
+      <!-- ================= ADMIN ================= -->
+      <div *ngIf="roleId === 1">
+
+        <h2>Admin Overview</h2>
+
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-icon">👨‍🏫</div>
+            <div>
+              <h3>Total Staff</h3>
+              <p>{{stats.totalStaff}}</p>
+            </div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-icon">👨‍🎓</div>
+            <div>
+              <h3>Total Students</h3>
+              <p>{{stats.totalStudents}}</p>
+            </div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-icon">📚</div>
+            <div>
+              <h3>Active Batches</h3>
+              <p>{{stats.activeBatches}}</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- ================= TEACHER ================= -->
+      <div *ngIf="roleId === 2">
+
+        <h2>Teacher Dashboard</h2>
+
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-icon">📚</div>
+            <div>
+              <h3>My Batches</h3>
+              <p>{{stats.activeBatches}}</p>
+            </div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-icon">📅</div>
+            <div>
+              <h3>Today's Classes</h3>
+              <p>--</p>
+            </div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-icon">🌴</div>
+            <div>
+              <h3>Leave</h3>
+              <p>--</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- ================= STUDENT ================= -->
+      <div *ngIf="roleId === 3">
+
+        <h2>Student Dashboard</h2>
+
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-icon">📚</div>
+            <div>
+              <h3>My Batch</h3>
+              <p>--</p>
+            </div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-icon">📅</div>
+            <div>
+              <h3>Timetable</h3>
+              <p>--</p>
+            </div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-icon">📋</div>
+            <div>
+              <h3>Assignments</h3>
+              <p>--</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- ================= STAFF ================= -->
+      <div *ngIf="roleId === 4">
+
+        <h2>Staff Dashboard</h2>
+
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-icon">📞</div>
+            <div>
+              <h3>Enquiries</h3>
+              <p>--</p>
+            </div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-icon">🧾</div>
+            <div>
+              <h3>Admissions</h3>
+              <p>--</p>
+            </div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-icon">💰</div>
+            <div>
+              <h3>Fee Collection</h3>
+              <p>--</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+<router-outlet *ngIf="!isDashboardPage"></router-outlet>  </div>
+</div>

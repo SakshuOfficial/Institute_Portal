@@ -1,0 +1,51 @@
+<div class="page-container">
+  <h1>Daily Video Upload</h1>
+  
+  <div class="upload-section">
+    <h2>Upload Your 5-Minute English Talk Video</h2>
+    <p class="instruction">Record a 5-minute video in English, upload to YouTube, then paste the link below.</p>
+    
+    <div class="video-preview" *ngIf="videoUrl">
+      <iframe [src]="videoUrl" frameborder="0" allowfullscreen></iframe>
+    </div>
+    
+    <div class="upload-form">
+      <div class="form-group">
+        <label>YouTube Video Link:</label>
+        <input type="text" placeholder="https://youtu.be/..." [(ngModel)]="newVideo.link">
+        <button class="btn-preview" (click)="previewVideo()">Preview</button>
+      </div>
+      
+      <div class="form-group">
+        <label>Title:</label>
+        <input type="text" placeholder="Video title" [(ngModel)]="newVideo.title">
+      </div>
+      
+      <div class="form-group">
+        <label>Description:</label>
+        <textarea rows="3" placeholder="Describe your video" [(ngModel)]="newVideo.description"></textarea>
+      </div>
+      
+      <button class="btn-submit" (click)="uploadVideo()">Submit Video Link</button>
+    </div>
+  </div>
+
+  <div class="video-history">
+    <h2>Your Video History</h2>
+    <div class="video-list">
+      <div class="video-item" *ngFor="let video of videos">
+        <div class="video-thumb">
+          🎥
+        </div>
+        <div class="video-info">
+          <h4>{{video.title}}</h4>
+          <p>{{video.description}}</p>
+          <small>Uploaded: {{video.uploadDate}} | Status: {{video.status}}</small>
+        </div>
+        <div class="video-actions">
+          <a [href]="video.link" target="_blank" class="btn-watch">Watch</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

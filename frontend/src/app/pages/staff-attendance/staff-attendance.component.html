@@ -1,0 +1,59 @@
+<div class="page-container">
+  <h1>Staff Attendance</h1>
+  
+  <div class="date-selector">
+    <label>Select Date:</label>
+    <input type="date" [(ngModel)]="selectedDate" class="date-input">
+    <button class="btn-primary">Load Attendance</button>
+  </div>
+
+  <div class="attendance-table">
+    <table>
+      <thead>
+        <tr>
+          <th>Staff ID</th>
+          <th>Name</th>
+          <th>Department</th>
+          <th>Status</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let staff of staffList">
+          <td>{{staff.id}}</td>
+          <td>{{staff.name}}</td>
+          <td>{{staff.department}}</td>
+          <td>
+            <select [(ngModel)]="staff.status">
+              <option value="Present">Present</option>
+              <option value="Absent">Absent</option>
+              <option value="Late">Late</option>
+              <option value="Half Day">Half Day</option>
+            </select>
+          </td>
+          <td>
+            <button class="btn-save">Save</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="attendance-summary">
+    <h3>Today's Summary</h3>
+    <div class="summary-cards">
+      <div class="summary-card">
+        <h4>Present</h4>
+        <p class="present-count">18</p>
+      </div>
+      <div class="summary-card">
+        <h4>Absent</h4>
+        <p class="absent-count">5</p>
+      </div>
+      <div class="summary-card">
+        <h4>Late</h4>
+        <p class="late-count">2</p>
+      </div>
+    </div>
+  </div>
+</div>

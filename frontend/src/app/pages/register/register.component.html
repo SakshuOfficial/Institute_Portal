@@ -1,0 +1,73 @@
+<div class="register-container">
+  <div class="register-card">
+
+    <h2>Create Account</h2>
+
+    <form [formGroup]="registerForm" (ngSubmit)="onSubmit()">
+
+      <div class="form-row">
+        <input formControlName="userName" placeholder="Full Name">
+        <input formControlName="email" placeholder="Email">
+      </div>
+
+      <div class="form-row">
+        <input formControlName="mobileNo" placeholder="Mobile Number">
+        
+        <!-- ROLE DROPDOWN -->
+        <select formControlName="roleId">
+          <option value="">Select Role</option>
+          <option *ngFor="let r of roles" [value]="r.id">{{r.name}}</option>
+        </select>
+      </div>
+
+      <div class="form-row">
+        <input type="password" formControlName="password" placeholder="Password">
+        <input type="password" formControlName="confirmPassword" placeholder="Confirm Password">
+      </div>
+
+      <div class="form-row">
+        <select formControlName="gender">
+          <option value="">Gender</option>
+          <option>Male</option>
+          <option>Female</option>
+        </select>
+
+        <input type="date" formControlName="dob">
+      </div>
+
+      <div class="form-row">
+        <select formControlName="state">
+          <option value="">Select State</option>
+          <option *ngFor="let s of states">{{s}}</option>
+        </select>
+
+        <!-- Dynamic City -->
+        <ng-container *ngIf="isMaharashtra(); else otherCity">
+          <select formControlName="city">
+            <option value="">Select City</option>
+            <option *ngFor="let c of maharashtraCities">{{c}}</option>
+          </select>
+        </ng-container>
+
+        <ng-template #otherCity>
+          <input formControlName="city" placeholder="Enter City">
+        </ng-template>
+      </div>
+
+      <textarea formControlName="address" placeholder="Address"></textarea>
+
+      <button type="submit" [disabled]="isLoading">
+        {{isLoading ? 'Processing...' : 'Register'}}
+      </button>
+
+      <p class="success" *ngIf="successMessage">{{successMessage}}</p>
+      <p class="error" *ngIf="errorMessage">{{errorMessage}}</p>
+
+    </form>
+
+    <p class="login-link">
+      Already have account? <a routerLink="/login">Login</a>
+    </p>
+
+  </div>
+</div>

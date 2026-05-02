@@ -1,0 +1,39 @@
+<div class="page-container">
+  <h1>Daily Task Manager</h1>
+  
+  <div class="task-stats">
+    <div class="stat">
+      <h3>Total Tasks</h3>
+      <p>{{tasks.length}}</p>
+    </div>
+    <div class="stat">
+      <h3>Completed</h3>
+      <p>{{getCompletedCount()}}</p>
+    </div>
+    <div class="stat">
+      <h3>Pending</h3>
+      <p>{{getPendingCount()}}</p>
+    </div>
+    <div class="stat">
+      <h3>Completion Rate</h3>
+      <p>{{getCompletionRate()}}%</p>
+    </div>
+  </div>
+
+  <div class="add-task">
+    <input type="text" placeholder="Add new task..." [(ngModel)]="newTaskTitle" (keyup.enter)="addTask()">
+    <button class="btn-primary" (click)="addTask()">+ Add Task</button>
+  </div>
+
+  <div class="tasks-list">
+    <div class="task-card" *ngFor="let task of tasks">
+      <input type="checkbox" [(ngModel)]="task.completed" (change)="updateTaskStatus(task)">
+      <div class="task-content" [class.completed]="task.completed">
+        <h3>{{task.title}}</h3>
+        <p>Assigned to: {{task.assignedTo}}</p>
+        <small>Due: {{task.dueDate}}</small>
+      </div>
+      <button class="btn-delete" (click)="deleteTask(task)">🗑️</button>
+    </div>
+  </div>
+</div>
